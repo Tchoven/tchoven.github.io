@@ -35,11 +35,6 @@
 .hero h1{margin:12px 0 18px}.hero-lead{margin:0 auto;text-align:center}.hero-actions{justify-content:center}.hero-note{justify-content:center}
 @media(max-width:700px){.hero{min-height:700px;align-items:center}.hero-inner{width:calc(100% - 38px);padding:42px 0 54px}.hero-logo{width:min(138px,38vw);margin-bottom:14px}.hero .eyebrow:before{display:none}.hero h1{font-size:clamp(2.8rem,11vw,4.8rem)}.hero-note{margin-top:24px}}
 
-/* Destaque animado para a área de notícias. */
-@keyframes news-blink{0%,100%{opacity:1;color:#d1dbe3;text-shadow:none}50%{opacity:.42;color:var(--gold);text-shadow:0 0 12px rgba(228,199,125,.58)}}
-.primary-nav>a.nav-news{animation:news-blink 1.2s ease-in-out infinite}
-@media(prefers-reduced-motion:reduce){.primary-nav>a.nav-news{animation:none}}
-
 /* Retrato junto à autoria: à direita no desktop e ao lado do nome no celular. */
 .quote-grid{display:block;position:relative;padding-right:275px}
 .quote-grid blockquote{margin:0}
