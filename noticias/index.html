@@ -1,34 +1,14 @@
 ---
 layout: default
-title: Notícias
-description: "Fique por dentro das últimas notícias e novidades do Grupo Folclórico Ucraniano Tchóven."
+title: Notícias e registros
+description: "Notícias, registros históricos e novidades do Grupo Folclórico Ucraniano Tchóven."
 ---
-<section class="py-16 md:py-24 bg-gradient-to-b from-[#081525] to-[#0d1a2b] text-white">
-    <div class="container mx-auto px-4">
-        
-        <div class="text-center mb-16">
-            <h1 class="text-4xl md:text-5xl font-bold mb-2">Últimas <span class="ukrainian-gradient-text">Notícias</span></h1>
-            <p class="text-lg text-gray-400">Acompanhe as novidades e os bastidores do nosso grupo.</p>
-        </div>
-
-        <div class="max-w-4xl mx-auto space-y-12">
-            <!-- O Jekyll irá gerar a lista de notícias aqui automaticamente -->
-            {% for post in site.posts %}
-            <a href="{{ post.url | relative_url }}" class="block group">
-                <div class="flex flex-col md:flex-row items-center gap-8 card-bg p-6 rounded-lg custom-shadow transition-transform duration-300 group-hover:scale-[1.02]">
-                    <div class="w-full md:w-1/3 flex-shrink-0">
-                        <img src="{{ post.image | relative_url }}" alt="{{ post.title }}" class="w-full h-48 object-cover rounded-md">
-                    </div>
-                    <div class="w-full md:w-2/3">
-                        <p class="text-sm text-[#FFD500] font-semibold">{{ post.date | date: "%d de %B de %Y" }}</p>
-                        <h2 class="text-2xl font-bold mt-2 mb-3 text-white group-hover:text-cyan-400 transition-colors">{{ post.title }}</h2>
-                        <p class="text-gray-300 mb-4">{{ post.description }}</p>
-                        <span class="font-semibold text-[#FFD500] group-hover:underline">Leia Mais →</span>
-                    </div>
-                </div>
-            </a>
-            {% endfor %}
-        </div>
-
-    </div>
-</section>
+<section class="page-heading"><div class="wrap"><span class="eyebrow">Arquivo do grupo</span><h1>Notícias e registros</h1><p>Momentos marcantes da caminhada do Tchóven, organizados do mais recente para o mais antigo.</p></div></section>
+<section class="page-body"><div class="wrap listing-grid">
+  {% for post in site.posts %}
+  <article class="news-card">
+    <a href="{{ post.url | relative_url }}"><img src="{{ post.image | relative_url }}" alt="{{ post.title | escape }}" loading="lazy"></a>
+    <div class="news-card-content"><time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%d/%m/%Y" }}</time><h2><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h2><p>{{ post.description }}</p><a class="text-link" href="{{ post.url | relative_url }}">Ler registro completo →</a></div>
+  </article>
+  {% endfor %}
+</div></section>

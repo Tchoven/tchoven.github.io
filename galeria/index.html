@@ -1,167 +1,30 @@
 ---
 layout: default
-title: Galeria de Fotos
-description: "Explore nossa galeria de fotos e reviva os melhores momentos das apresentações do Grupo Folclórico Ucraniano Tchóven. Imagens do 30º Festival Nacional de Danças Ucranianas e mais."
+title: Galeria de apresentações
+description: "Fotografias das apresentações e da participação do Grupo Folclórico Ucraniano Tchóven no Festival Nacional de Danças Ucranianas."
 ---
-<style>
-/* Estilos da Galeria e Lightbox */
-.album-card {
-    display: block; background-color: #1a2c46; border-radius: 0.75rem;
-    overflow: hidden; position: relative; border: 1px solid rgba(0, 91, 187, 0.2);
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
-.album-card:hover { transform: translateY(-5px); box-shadow: 0 10px 30px rgba(0, 91, 187, 0.3); }
-.album-card img { width: 100%; height: 250px; object-fit: cover; }
-.album-card-footer {
-    position: absolute; bottom: 0; left: 0; right: 0;
-    background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
-    padding: 2rem 1rem 1rem; color: white;
-}
-
-/* Lightbox com JS */
-.lightbox {
-    display: none; opacity: 0; position: fixed; top: 0; left: 0;
-    width: 100%; height: 100%; background-color: rgba(8, 21, 37, 0.95);
-    z-index: 1000; justify-content: center; align-items: center;
-    backdrop-filter: blur(5px); transition: opacity 0.3s ease;
-}
-.lightbox.active { display: flex; opacity: 1; }
-.lightbox-content {
-    position: relative; max-width: 90%; max-height: 90%;
-    display: flex; justify-content: center; align-items: center;
-}
-#lightbox-img {
-    max-width: 100%; max-height: 90vh; border-radius: 0.5rem;
-    opacity: 0; /* Começa invisível */
-    transition: opacity 0.3s ease-in-out;
-}
-.lightbox-nav, .lightbox-close { position: absolute; color: white; text-decoration: none; font-weight: bold; z-index: 1002; cursor: pointer; }
-.lightbox-close { top: -5px; right: 5px; font-size: 2.5rem; line-height: 1; padding: 0 0.5rem; }
-.lightbox-nav { top: 50%; transform: translateY(-50%); font-size: 3rem; background-color: rgba(0,0,0,0.3); border-radius: 50%; line-height: 0.9; padding: 0 1rem; opacity: 0.7; transition: opacity 0.2s ease; }
-.lightbox-nav:hover { opacity: 1; }
-.prev { left: 1rem; }
-.next { right: 1rem; }
-
-/* Spinner de Carregamento */
-.lightbox-loader {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    width: 50px;
-    height: 50px;
-    border: 5px solid rgba(255, 255, 255, 0.3);
-    border-top-color: #FFD500;
-    border-radius: 50%;
-    animation: spin 1s linear infinite;
-    z-index: 1001;
-    display: none; /* Controlado por JS */
-}
-.lightbox-loader.show {
-    display: block;
-}
-@keyframes spin {
-    to { transform: translate(-50%, -50%) rotate(360deg); }
-}
-</style>
-
-<section class="py-16 md:py-24 bg-gradient-to-b from-[#081525] to-[#0d1a2b] text-white">
-    <div class="container mx-auto px-4">
-        
-        <div class="text-center mb-12">
-            <h1 class="text-3xl md:text-5xl font-bold mb-2">Galeria de Apresentações</h1>
-            <p class="text-lg text-gray-400">Clique em um álbum para ver as fotos.</p>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-            <a href="#" id="album-30fndu" class="album-card group">
-                <img src="{{ '/assets/img/30fndua/1.jpg' | relative_url }}" alt="Capa do álbum 30º FNDU">
-                <div class="album-card-footer">
-                    <h3 class="text-xl font-bold">Apresentação da dança: Hutsulski Novynky no Teatro Guaíra</h3>
-                    <p class="text-sm text-gray-300">30º Festival de Danças Ucranianas</p>
-                    <p class="text-sm text-gray-300">Fotos por: Marcos Hupalo</p>
-                    <div class="mt-2 text-xs font-semibold bg-black/50 text-white rounded-full px-3 py-1 inline-flex items-center gap-2">
-                        <i class="fas fa-camera"></i>
-                        <span>13 fotos</span>
-                    </div>
-                </div>
-            </a>
-        </div>
-    </div>
-</section>
-
-<!-- Estrutura do Lightbox ÚNICO com Loader -->
-<div id="lightbox" class="lightbox">
-    <div class="lightbox-content">
-        <button id="lightbox-close" class="lightbox-close">×</button>
-        <button id="lightbox-prev" class="lightbox-nav prev">‹</button>
-        <!-- Loader e Imagem -->
-        <div id="lightbox-loader" class="lightbox-loader"></div>
-        <img id="lightbox-img" src="" alt="Galeria de fotos em tela cheia">
-        <button id="lightbox-next" class="lightbox-nav next">›</button>
-    </div>
+<section class="page-heading"><div class="wrap"><span class="eyebrow">Fotografias e memória</span><h1>Galeria de apresentações</h1><p>Imagens que registram a dança, os encontros e a cultura compartilhada pelo Tchóven.</p></div></section>
+<section class="page-body"><div class="wrap">
+  <div class="section-title"><span class="eyebrow">Álbuns</span><h2>Momentos de dança e comunidade</h2><p>Abra um álbum para percorrer as fotografias em sequência.</p></div>
+  <div class="album-grid" id="festival-gallery">
+    <button class="album-card" type="button" data-gallery-open aria-label="Abrir álbum: Hutsulski Novynky no 30º Festival Nacional de Danças Ucranianas, 13 fotografias">
+      <img src="{{ '/assets/img/30fndua/1.jpg' | relative_url }}" alt="Capa do álbum Hutsulski Novynky no 30º Festival Nacional de Danças Ucranianas" loading="lazy">
+      <span class="album-card-caption"><span class="album-folder-icon" aria-hidden="true">▱</span><span class="album-title">Hutsulski Novynky</span><span class="album-description">Teatro Guaíra · 30º Festival Nacional de Danças Ucranianas</span><span class="album-count">13 fotografias</span></span>
+    </button>
+  </div>
+  <div class="gallery-source" hidden aria-hidden="true">
+    {% for i in (1..13) %}
+    <button type="button" data-gallery-image data-full="{{ '/assets/img/30fndua/' | append: i | append: '.jpg' | relative_url }}" tabindex="-1">
+      <img src="{{ '/assets/img/30fndua/' | append: i | append: '.jpg' | relative_url }}" alt="Fotografia {{ i }} do 30º Festival Nacional de Danças Ucranianas, apresentação do Tchóven" loading="lazy">
+    </button>
+    {% endfor %}
+  </div>
+  <p class="gallery-credit">Fotografias: Marcos Hupalo</p>
+</div></section>
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Visualizador de fotografias" aria-hidden="true">
+  <button class="lightbox-close" type="button" aria-label="Fechar visualização">×</button>
+  <button class="lightbox-prev" type="button" aria-label="Fotografia anterior">‹</button>
+  <img src="" alt="">
+  <button class="lightbox-next" type="button" aria-label="Próxima fotografia">›</button>
+  <p class="lightbox-caption" aria-live="polite"></p>
 </div>
-
-<script>
-document.addEventListener('DOMContentLoaded', () => {
-    const albumCard = document.getElementById('album-30fndu');
-    const lightbox = document.getElementById('lightbox');
-    const lightboxImg = document.getElementById('lightbox-img');
-    const lightboxLoader = document.getElementById('lightbox-loader');
-    const closeBtn = document.getElementById('lightbox-close');
-    const prevBtn = document.getElementById('lightbox-prev');
-    const nextBtn = document.getElementById('lightbox-next');
-    
-    const imageUrls = [
-        "{{ '/assets/img/30fndua/1.jpg' | relative_url }}","{{ '/assets/img/30fndua/2.jpg' | relative_url }}",
-        "{{ '/assets/img/30fndua/3.jpg' | relative_url }}","{{ '/assets/img/30fndua/4.jpg' | relative_url }}",
-        "{{ '/assets/img/30fndua/5.jpg' | relative_url }}","{{ '/assets/img/30fndua/6.jpg' | relative_url }}",
-        "{{ '/assets/img/30fndua/7.jpg' | relative_url }}","{{ '/assets/img/30fndua/8.jpg' | relative_url }}",
-        "{{ '/assets/img/30fndua/9.jpg' | relative_url }}","{{ '/assets/img/30fndua/10.jpg' | relative_url }}",
-        "{{ '/assets/img/30fndua/11.jpg' | relative_url }}","{{ '/assets/img/30fndua/12.jpg' | relative_url }}",
-        "{{ '/assets/img/30fndua/13.jpg' | relative_url }}"
-    ];
-    let currentIndex = 0;
-
-    const showImage = (index) => {
-        currentIndex = index;
-        lightboxImg.style.opacity = '0'; // Esconde a imagem antiga
-        lightboxLoader.classList.add('show'); // Mostra o spinner
-
-        const img = new Image();
-        img.src = imageUrls[currentIndex];
-
-        // Quando a nova imagem terminar de carregar...
-        img.onload = () => {
-            lightboxImg.src = img.src; // Atualiza a tag img
-            lightboxLoader.classList.remove('show'); // Esconde o spinner
-            lightboxImg.style.opacity = '1'; // Mostra a nova imagem com fade
-        };
-    };
-
-    if (albumCard) {
-        albumCard.addEventListener('click', e => {
-            e.preventDefault();
-            lightbox.classList.add('active');
-            showImage(0); 
-        });
-    }
-
-    const showNext = () => showImage((currentIndex + 1) % imageUrls.length);
-    const showPrev = () => showImage((currentIndex - 1 + imageUrls.length) % imageUrls.length);
-
-    nextBtn.addEventListener('click', showNext);
-    prevBtn.addEventListener('click', showPrev);
-
-    const closeLightbox = () => lightbox.classList.remove('active');
-    closeBtn.addEventListener('click', closeLightbox);
-    lightbox.addEventListener('click', e => { if (e.target === lightbox) closeLightbox(); });
-
-    document.addEventListener('keydown', e => {
-        if (!lightbox.classList.contains('active')) return;
-        if (e.key === 'ArrowRight') showNext();
-        if (e.key === 'ArrowLeft') showPrev();
-        if (e.key === 'Escape') closeLightbox();
-    });
-});
-</script>

@@ -1,25 +1,26 @@
 title: Grupo Folclórico Ucraniano Tchóven
-description: "Celebre conosco os 25 anos de cultura e dança ucraniana em São José dos Pinhais"
+description: "Dança, memória e cultura ucraniana em São José dos Pinhais. Conheça a história e acompanhe o Grupo Folclórico Ucraniano Tchóven."
+url: "https://tchoven.github.io"
+baseurl: ""
 permalink: pretty
+markdown: kramdown
 
 navigation:
   - title: Início
     url: /
-  - title: Sobre & História
+  - title: O Tchóven
     url: /sobre-e-historia/
-  - title: Eventos
-    url: /eventos/
-  - title: Apresentações
+  - title: Agenda
     url: /apresentacoes/
   - title: Galeria
     url: /galeria/
   - title: Notícias
     url: /noticias/
-  - title: Apoiadores & Contato
-    url: /apoiadores-e-contato/
 
 exclude:
   - Gemfile
   - Gemfile.lock
   - node_modules
   - README.md
+  - .git
+  - .github
