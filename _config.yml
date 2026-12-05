@@ -8,7 +8,7 @@ markdown: kramdown
 navigation:
   - title: Início
     url: /
-  - title: O Tchóven
+  - title: "Sobre & História"
     url: /sobre-e-historia/
   - title: Agenda
     url: /apresentacoes/
